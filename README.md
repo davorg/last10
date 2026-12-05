@@ -58,11 +58,13 @@ The automated tests cover the API request, response validation, and error handli
 | `src/lastfm.js` | Proxy requests and API response validation |
 | `src/poster.js` | Canvas chart rendering and PNG filenames |
 | `scripts/serve.mjs` | Local preview server |
+| `scripts/generate-og.mjs` | Generates the social preview using the sample chart |
+| `assets/og-image.png` | Static Open Graph and Twitter card image |
 | `test/lastfm.test.js` | Automated tests |
 
 ## Host
 
-Serve `index.html`, `styles.css`, and `src/` on any static host. No build step is needed. `scripts/serve.mjs` is a local preview server.
+Serve `index.html`, `styles.css`, `src/`, and `assets/` on any static host. No build step is needed. `scripts/serve.mjs` is a local preview server.
 
 Assets use relative paths, so the app can be hosted under a subdirectory such as `/last10/`. The public address printed on images is set in `src/poster.js`; the page's app link is in `index.html`.
 
@@ -80,3 +82,16 @@ gh api --method POST repos/davorg/last10/pages \
 ```
 
 This requires repository administration permission. If the account's main Pages site already uses `davorg.dev`, this project can inherit that domain at `https://davorg.dev/last10/`.
+
+## Social preview
+
+The page includes Open Graph and Twitter card tags pointing to `https://davorg.dev/last10/assets/og-image.png`. The 1200 × 630 image uses the same sample data and canvas renderer as the front page, alongside the app's title and address. It is committed as a static asset so link previews work without JavaScript or API access.
+
+To regenerate it after changing the sample chart or its styling, install the development dependencies and run:
+
+```sh
+npm ci
+npm run og:image
+```
+
+The canvas package is used only to generate this image; running or hosting the app does not require it. If the public address changes, also update the canonical and social URLs in `index.html`.

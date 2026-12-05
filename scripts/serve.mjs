@@ -5,9 +5,9 @@ import path from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.env.PORT || 3000);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png' };
 // Serve only application files, never repository metadata or local configuration.
-const allowedFiles = new Set(['index.html', 'styles.css', 'src/app.js', 'src/lastfm.js', 'src/poster.js']);
+const allowedFiles = new Set(['index.html', 'styles.css', 'src/app.js', 'src/lastfm.js', 'src/poster.js', 'assets/og-image.png']);
 
 const server = createServer(async (req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {

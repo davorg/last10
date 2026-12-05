@@ -24,8 +24,8 @@ button:disabled { cursor: not-allowed; }
 .site-credits { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px 18px; font-size: 14px; }
 .site-credits > * { white-space: nowrap; }
 .site-credits a { text-underline-offset: 3px; }
-.lastfm-link { text-decoration: none; display: flex; align-items: center; gap: 6px; }
-.lastfm-link strong { color: #c52d33; }
+.credit-link { text-decoration: none; display: flex; align-items: center; gap: 6px; }
+.credit-link strong { color: #c52d33; }
 main { max-width: 1240px; padding: 45px 4% 66px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
 .intro { padding-bottom: 20px; }
 .eyebrow { display: flex; align-items: center; gap: 11px; font-size: 12px; font-weight: 700; letter-spacing: 1.8px; margin-bottom: 26px; }

@@ -1,0 +1,13 @@
+{
+  "name": "last10",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn your weekly Last.fm top artists into a downloadable image.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
